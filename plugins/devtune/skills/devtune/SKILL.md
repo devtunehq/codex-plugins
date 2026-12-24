@@ -29,8 +29,9 @@ results, not from general knowledge.
 | How often coding agents pick their tool (Agent Picks) | `devtune_list_agent_picks_jobs`, then with `job`: `devtune_get_agent_picks_summary`, `devtune_get_agent_picks_actions`, `devtune_get_agent_picks_findings` |
 
 Where a read takes `promptScope`, it defaults to `unbranded`: prompts that don't
-name the user's brand. Pass `all` or `branded` to change that, and say which you
-used. Gap evidence covers every prompt.
+name the user's brand. Accuracy defaults to `all`. Pass `all`, `branded` or
+`unbranded` to change that, and say which you used. Gap evidence covers every
+prompt.
 
 If a call is refused, read the error it returns, then call
 `devtune_get_connection_context`, and tell the user what is missing.
