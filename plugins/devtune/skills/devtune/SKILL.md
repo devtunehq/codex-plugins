@@ -14,22 +14,34 @@ results, not from general knowledge.
 
 | The user asks about | Start with |
 | --- | --- |
+| The project's single next step | `devtune_next` |
 | How visible they are in AI answers | `devtune_get_visibility_summary`, then `devtune_get_visibility_diff` for change |
 | Competitors | `devtune_get_competitive_position` |
 | Which sites AI cites | `devtune_get_top_citation_domains`, `devtune_get_top_citation_pages` |
 | What an AI platform actually said | `devtune_list_visibility_responses`, then `devtune_get_visibility_response` |
-| Topics where competitors are cited and they aren't | `devtune_get_content_gaps`, then `devtune_get_content_gap_evidence` |
+| What AI answers get wrong about them | `devtune_get_accuracy`, then `devtune_list_accuracy_contradictions` |
+| Where competitors are cited more than they are | `devtune_get_content_gaps`, then `devtune_get_content_gap_evidence` |
 | AI crawlers, answer fetches, AI referrals | `devtune_get_traffic_summary`, `devtune_get_traffic_platforms`, `devtune_get_ai_referrals` |
 | Pages AI keeps requesting that don't exist | `devtune_get_404_demand` |
 | What to fix next | `devtune_get_actions`, then `devtune_get_action_brief` |
 | Site readiness for AI (crawlability, `llms.txt`) | `devtune_get_audit_summary`, `devtune_get_audit_findings` |
 | Whether shipped fixes worked | `devtune_get_outcomes_ledger` |
+| How often coding agents pick their tool (Agent Picks) | `devtune_list_agent_picks_jobs`, then with `job`: `devtune_get_agent_picks_summary`, `devtune_get_agent_picks_actions`, `devtune_get_agent_picks_findings` |
 
-If a tool returns an error about a missing scope or feature, call
-`devtune_get_connection_context` and tell the user what the connection lacks.
+Visibility, competitor, citation, content gap and Accuracy reads leave out
+prompts that name the user's brand. Pass `promptScope` as `all` to include them
+or `branded` for only those, and say which you used.
+
+If a tool is refused, the connection lacks a scope, the plan lacks the feature,
+or the user's project role is too low. Call `devtune_get_connection_context` and
+tell the user what is missing.
 
 ## Report numbers the way DevTune measures them
 
+- Brand awareness, citation presence and share of voice are percentages from 0
+  to 100. Agent Picks rates (`success` is Integrate, `stay` is Keep) and the
+  Accuracy score are fractions from 0 to 1. That score, `match_rate`, is matches
+  over the facts DevTune could judge, null when none were judged.
 - A citation is an AI answer linking to a URL. A mention is the brand named
   without a link. Keep them separate.
 - Share of voice compares the user's citations with their configured
