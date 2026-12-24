@@ -8,8 +8,8 @@ description: Use right after DevTune is installed, or when the user asks which D
 Confirm what the connection can reach, then show the user one useful number.
 
 1. Call `devtune_get_connection_context`. Tell the user the project name and
-   its domains. If `paused` is true, say the project is paused, so DevTune can
-   only read its data until someone resumes it in the DevTune app.
+   its domains. If `paused` is true, say the project is paused, so most changes
+   are refused until someone resumes it in the DevTune app.
 2. Read `scopes` and `features` and tell the user, in plain words, what this
    connection can do: read data only, or also manage prompts and
    actions. Don't list raw scope strings unless the user asks.
